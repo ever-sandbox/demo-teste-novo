@@ -25,7 +25,7 @@ description: Cria um target novo (serviço .NET, Java ou app Angular) no padrão
    respondendo `{"status":"ok"}`.
 4. Kustomize em `infra/kubernetes/kustomize/<ID>/`:
    - `base/` com `kustomization.yaml`, `deployment.yaml` e `service.yaml` (copie de outro target e
-     troque o nome, a imagem `ghcr.io/ever-sandbox/<ID>` e a porta);
+     troque o nome, a imagem `ghcr.io/ever-sandbox/demo-teste-novo/<ID>` e a porta);
    - `overlays/{dev,homolog,prod}/kustomization.yaml` só com `resources: [../../base]`. Não
      escreva `images:`: o Hermes grava o digest na promoção.
 5. `hermes.yml`, em `alvos.smoke`: `<ID>: {porta: <porta>, caminho: /health, contem: ok}`.
