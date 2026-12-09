@@ -1,6 +1,6 @@
 # demo-teste-novo
 
-Ensaio do pedido de repositório pelo Hermes.
+Ensaio do pedido de repositório pelo Hermes. Primeiro PR: validação de ponta a ponta do `hermes novo`.
 
 Produto `teste`, monorepo de produto criado pelo Hermes. O ciclo de entrega (CI, promoção,
 rollback) é do Hermes: este repositório descreve o que entregar, o Hermes faz o resto.
