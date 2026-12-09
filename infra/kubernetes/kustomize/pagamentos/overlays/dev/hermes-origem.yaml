@@ -1,11 +1,11 @@
 alvo: pagamentos
 assinada: false
 banco:
-  digest: sha256:51302cf2a2ce142eab429d8be7f8bb26bf04c97999c35743b189b46a89c898a3
+  digest: sha256:4a88ff1e1d79fcfc1adf5814f76e7763fbf2e2e768df9de7896ad2442910d5f4
   imagem: ghcr.io/ever-sandbox/demo-teste-novo/pagamentos-banco
-commit: 5b492bcb6dffeaa5d3a3a12957e019f8a259a197
-digest: sha256:ef5abf02b376ae4bf59f5386339ff2a803a021b4b3abcfc7a3e0c6feaac34722
-execucao: https://github.com/ever-sandbox/demo-teste-novo/actions/runs/48252278866
-hash_conteudo: sha256:a308d3d18aae5b73b87e5119d71707e16a9e390ecb7d4bf1ca1aa1b6ec6f5e41
+commit: d8d1b478c70f2db47cc970a1e28ad2e348f0c030
+digest: sha256:3b770cfac46be0c211b5f15eee95b3021c866435831f44185292884ae6910383
+execucao: https://github.com/ever-sandbox/demo-teste-novo/actions/runs/48254014740
+hash_conteudo: sha256:10249dead0d91e52f94b0223e2bbe81332b9d203f3533bd1b9c650cecd035af6
 imagem: ghcr.io/ever-sandbox/demo-teste-novo/pagamentos
 versao: 0.1.0
