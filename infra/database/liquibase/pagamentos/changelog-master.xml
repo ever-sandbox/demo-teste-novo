@@ -25,4 +25,34 @@
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+  <!-- 0001: tabela nova (expandir). A aplicação atual não a usa, então roda antes dela sem risco. -->
+  <changeSet id="0001-criar-pagamento" author="squad-loja">
+    <createTable tableName="pagamento">
+      <column name="id" type="bigint" autoIncrement="true">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="pedido_id" type="bigint">
+        <constraints nullable="false"/>
+      </column>
+      <column name="valor_centavos" type="bigint">
+        <constraints nullable="false"/>
+      </column>
+      <column name="status" type="varchar(20)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="criado_em" type="timestamp with time zone" defaultValueComputed="CURRENT_TIMESTAMP">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+  <!-- 0002: coluna que aceita nulo e índice (expandir): a versão anterior da aplicação ignora os dois. -->
+  <changeSet id="0002-pagamento-metodo" author="squad-loja">
+    <addColumn tableName="pagamento">
+      <column name="metodo" type="varchar(20)"/>
+    </addColumn>
+    <createIndex tableName="pagamento" indexName="ix_pagamento_pedido_id">
+      <column name="pedido_id"/>
+    </createIndex>
+  </changeSet>
 </databaseChangeLog>
