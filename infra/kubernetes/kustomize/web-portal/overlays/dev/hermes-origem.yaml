@@ -1,8 +1,8 @@
 alvo: web-portal
 assinada: false
-commit: 011a8fe36a1cf36dc12b0205ae11a3244691144d
-digest: sha256:fa54fab862253ad8134d9f868980f9692f61308a388f1f8c7b202e93552c3ee1
-execucao: https://github.com/ever-sandbox/demo-teste-novo/actions/runs/48249779635
-hash_conteudo: sha256:aae85d62795f5ae861a55aa824fa2e635804373a24d75b5740ec9faba9799acd
+commit: 83c746aaee94f3e875c8e77fccfb408229685dd1
+digest: sha256:eeaf16cfb687e7d4c5da83516efa81d32f782c84a7551339a703c03cf7027675
+execucao: https://github.com/ever-sandbox/demo-teste-novo/actions/runs/48398456917
+hash_conteudo: sha256:2bcbb10b7a020d67f0858d2b2d71740f6662f089d42740e2c05612b1f1d6ea9a
 imagem: ghcr.io/ever-sandbox/demo-teste-novo/web-portal
 versao: 0.1.0
