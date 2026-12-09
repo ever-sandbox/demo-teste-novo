@@ -45,3 +45,15 @@ spec:
   lifecycle: experimental
   owner: group:default/squad-loja
   system: demo-teste-novo
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: pagamentos
+  annotations:
+    backstage.io/source-location: url:https://github.com/ever-sandbox/demo-teste-novo/tree/main/apps/services/pagamentos
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/squad-loja
+  system: demo-teste-novo

@@ -1,0 +1,14 @@
+# Migrações de banco do target pagamentos (ADR 0037 do Hermes). Só configura o componente
+# liquibase: a anotação local-config faz o Kustomize não mandar este ConfigMap para o cluster.
+# Antes do primeiro deploy, crie no namespace o Secret pagamentos-banco (chaves url, usuario, senha).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hermes-banco
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  target: pagamentos
+  imagem: ghcr.io/ever-sandbox/demo-teste-novo/pagamentos-banco   # sem tag nem digest: o digest fica no images: do kustomization.yaml
+  contextos: homolog
+  modo: aplicar   # aplicar | plano

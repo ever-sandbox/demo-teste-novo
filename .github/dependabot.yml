@@ -16,14 +16,14 @@ updates:
     commit-message: {prefix: "build"}
     groups: {nuget: {patterns: ['*']}}
   - package-ecosystem: docker
-    directories: ["/apps/backend/loja-api", "/apps/backend/catalogo/api", "/apps/frontend/web-portal"]
+    directories: ["/apps/backend/loja-api", "/apps/backend/catalogo/api", "/apps/frontend/web-portal", "/apps/services/pagamentos"]
     schedule: {interval: weekly}
     cooldown: {default-days: 7}  # versão nova espera 7 dias (cadeia de suprimentos)
     open-pull-requests-limit: 5
     commit-message: {prefix: "build"}
     groups: {docker: {patterns: ['*']}}
   - package-ecosystem: maven
-    directories: ["/apps/backend/catalogo/api"]
+    directories: ["/apps/backend/catalogo/api", "/apps/services/pagamentos"]
     schedule: {interval: weekly}
     cooldown: {default-days: 7}  # versão nova espera 7 dias (cadeia de suprimentos)
     open-pull-requests-limit: 5

@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pagamentos
+  labels: {app: pagamentos}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: pagamentos}
+  template:
+    metadata:
+      labels: {app: pagamentos}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      automountServiceAccountToken: false
+      containers:
+        - name: pagamentos
+          # Nome igual ao dos overlays: o Hermes troca pelo digest promovido.
+          image: ghcr.io/ever-sandbox/demo-teste-novo/pagamentos
+          ports:
+            - {name: http, containerPort: 8083}
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 256Mi}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: tmp, emptyDir: {}}
