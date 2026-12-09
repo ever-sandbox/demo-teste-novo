@@ -55,4 +55,16 @@
       <column name="pedido_id"/>
     </createIndex>
   </changeSet>
+  <!-- 0003: contrair. Roda depois que a versão nova (que sempre grava "metodo") está no ar:
+       labels="pos" vai para o Job PostSync (DB003). Linhas antigas sem método ganham "desconhecido". -->
+  <changeSet id="0003-pagamento-metodo-obrigatorio" author="squad-loja" labels="pos">
+    <update tableName="pagamento">
+      <column name="metodo" value="desconhecido"/>
+      <where>metodo IS NULL</where>
+    </update>
+    <addNotNullConstraint tableName="pagamento" columnName="metodo" columnDataType="varchar(20)"/>
+    <rollback>
+      <dropNotNullConstraint tableName="pagamento" columnName="metodo" columnDataType="varchar(20)"/>
+    </rollback>
+  </changeSet>
 </databaseChangeLog>
