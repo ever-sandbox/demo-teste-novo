@@ -2,9 +2,9 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 components:
 - ../../../../components/liquibase
 images:
-- digest: sha256:4fb6bb9bbdbe3e59e684d34046a83fec2570a157adf57f6a8f56aceb8d485223
+- digest: sha256:c3e2b633ce052fce6c069754bf7eb37073f68c8cbe69aa8a4d45c982770afd64
   name: ghcr.io/ever-sandbox/demo-teste-novo/catalogo-api
-- digest: sha256:b47aa17554a6a85a03474d5399c772168039f88b69813d37c54b256a38e9e5fb
+- digest: sha256:efafa1152f0e09c41fc3664f5dbc787ba883e32bc00c5068221de6858bdf3ad7
   name: ghcr.io/ever-sandbox/demo-teste-novo/catalogo-api-banco
 kind: Kustomization
 resources:
