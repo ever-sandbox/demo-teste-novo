@@ -18,7 +18,7 @@ spec:
       containers:
         - name: web-portal
           # Nome igual ao dos overlays: o Hermes troca pelo digest promovido.
-          image: ghcr.io/ever-sandbox/web-portal
+          image: ghcr.io/ever-sandbox/demo-teste-novo/web-portal
           ports:
             - {name: http, containerPort: 8080}
           readinessProbe:

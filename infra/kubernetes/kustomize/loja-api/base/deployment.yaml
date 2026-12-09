@@ -18,7 +18,7 @@ spec:
       containers:
         - name: loja-api
           # Nome igual ao dos overlays: o Hermes troca pelo digest promovido.
-          image: ghcr.io/ever-sandbox/loja-api
+          image: ghcr.io/ever-sandbox/demo-teste-novo/loja-api
           ports:
             - {name: http, containerPort: 8080}
           readinessProbe:
