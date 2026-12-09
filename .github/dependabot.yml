@@ -1,0 +1,38 @@
+# Atualizações de dependências e imagens base (PRs semanais, agrupados por ecossistema).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories: ["/"]
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}  # versão nova espera 7 dias (cadeia de suprimentos)
+    open-pull-requests-limit: 5
+    commit-message: {prefix: "build"}
+    groups: {github-actions: {patterns: ['*']}}
+  - package-ecosystem: nuget
+    directories: ["/apps/backend/loja-api"]
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}  # versão nova espera 7 dias (cadeia de suprimentos)
+    open-pull-requests-limit: 5
+    commit-message: {prefix: "build"}
+    groups: {nuget: {patterns: ['*']}}
+  - package-ecosystem: docker
+    directories: ["/apps/backend/loja-api", "/apps/backend/catalogo/api", "/apps/frontend/web-portal"]
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}  # versão nova espera 7 dias (cadeia de suprimentos)
+    open-pull-requests-limit: 5
+    commit-message: {prefix: "build"}
+    groups: {docker: {patterns: ['*']}}
+  - package-ecosystem: maven
+    directories: ["/apps/backend/catalogo/api"]
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}  # versão nova espera 7 dias (cadeia de suprimentos)
+    open-pull-requests-limit: 5
+    commit-message: {prefix: "build"}
+    groups: {maven: {patterns: ['*']}}
+  - package-ecosystem: npm
+    directories: ["/apps/frontend/web-portal"]
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}  # versão nova espera 7 dias (cadeia de suprimentos)
+    open-pull-requests-limit: 5
+    commit-message: {prefix: "build"}
+    groups: {npm: {patterns: ['*']}}

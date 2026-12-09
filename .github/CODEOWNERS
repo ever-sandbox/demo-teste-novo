@@ -1,0 +1,11 @@
+# Quem revisa cada caminho (padrão de monorepo). A última regra que casa com o caminho
+# prevalece: mantenha as específicas depois das gerais. Times que ainda não existem no
+# GitHub aparecem como erro na aba do arquivo: crie-os antes do primeiro PR.
+*                   @ever-sandbox/devops
+/apps/              @ever-sandbox/squad-loja
+/infra/database/    @ever-sandbox/squad-loja @ever-sandbox/banco-de-dados @ever-sandbox/devops
+/infra/kubernetes/  @ever-sandbox/squad-loja @ever-sandbox/sre @ever-sandbox/devops
+/infra/releases/    @ever-sandbox/squad-loja-release-manager
+/docs/adr/          @ever-sandbox/squad-loja-lead @ever-sandbox/devops
+/hermes.yml         @ever-sandbox/devops @ever-sandbox/squad-loja-lead
+/.github/           @ever-sandbox/devops @ever-sandbox/squad-loja-lead

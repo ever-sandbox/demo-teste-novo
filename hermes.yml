@@ -1,0 +1,47 @@
+# hermes.yml v2. Referência: ever-sandbox/hermes-engine (schemas/hermes.schema.json)
+# Este arquivo descreve o ciclo. Promoção, rollback e hotfix acontecem por PR.
+# Em PRs, o Hermes lê este arquivo da branch BASE: mudanças aqui valem depois do merge.
+version: 2
+produto: teste
+
+ciclo:
+  canais: [pull_request, merge_main]
+  ambientes:
+    - nome: dev
+      automatico: true
+    - nome: homolog
+      promove_de: dev
+      smoke: true
+    - nome: prod
+      promove_de: homolog
+      producao: true          # exige candidata aceita (UAT) e aprovação de outra pessoa
+      aprovadores: []         # vazio = aprovadores padrão da org
+      aceite: []              # quem aceita a candidata (UAT); vazio = aprovadores
+  # Hotfix (correção urgente direto para produção, ADR 0020). Para ligar, descomente e
+  # acrescente hotfix_pr em canais: [pull_request, merge_main, hotfix_pr].
+  # hotfix:
+  #   declarantes: [acme*plantao]   # quem pode abrir PR de branch hotfix/<nome>
+  #   aprovadores: [acme*lideres]   # quem aprova o PR urgente (nem o autor, nem o declarante)
+  #   posmortem_horas: 48           # prazo do pós-mortem depois do merge
+  #   exigir_incidente: true        # título com a chave do incidente, ex.: [INC-123]
+
+seguranca:
+  nivel: bronze            # wood | bronze | silver | gold
+  modo: warn              # observe | warn | block (secrets e compliance sempre bloqueiam)
+
+# Smoke (ADR 0010): depois de cada promoção para ambiente com smoke, o Hermes chama
+# http://<target>:<porta>/health e espera 'ok' na resposta.
+alvos:
+  smoke:
+    loja-api: {porta: 8080, caminho: /health, contem: ok}
+    catalogo-api: {porta: 8081, caminho: /health, contem: ok}
+    web-portal: {porta: 8080, caminho: /health, contem: ok}
+
+# Migrações de banco (ADR 0037): o Argo CD roda o Liquibase num Job PreSync antes da
+# aplicação. imagem_base é o FROM da imagem de migração <registry>/<target>-banco.
+banco:
+  modo: aplicar
+  imagem_base: ghcr.io/ever-sandbox/hermes-liquibase:0.43.1
+
+engine:
+  ref: hermes/v0.43.1

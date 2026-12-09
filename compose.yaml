@@ -1,0 +1,48 @@
+# Stack local (make local-up). Só para desenvolvimento: dados descartáveis e sintéticos.
+services:
+  loja-api:
+    build: {context: ., dockerfile: apps/backend/loja-api/Dockerfile}
+    ports: ["8080:8080"]
+  catalogo-api:
+    build: {context: ., dockerfile: apps/backend/catalogo/api/Dockerfile}
+    ports: ["8081:8081"]
+  web-portal:
+    build: {context: ., dockerfile: apps/frontend/web-portal/Dockerfile}
+    ports: ["8082:8080"]
+  postgres:
+    image: docker.io/library/postgres:17.7-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports: ["5432:5432"]
+    volumes: [dados:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+  loja-api-banco:
+    image: ghcr.io/ever-sandbox/hermes-liquibase:0.43.1
+    profiles: [migracao]
+    depends_on: {postgres: {condition: service_healthy}}
+    environment:
+      HERMES_BANCO_MODO: aplicar
+      HERMES_VERSAO: local
+      HERMES_BANCO_CHANGELOG: infra/database/liquibase/loja-api/changelog-master.xml
+      HERMES_BANCO_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      HERMES_BANCO_USUARIO: ${POSTGRES_USER}
+      HERMES_BANCO_SENHA: ${POSTGRES_PASSWORD}
+    volumes: [./infra/database/liquibase/loja-api:/workspace/infra/database/liquibase/loja-api:ro]
+  catalogo-api-banco:
+    image: ghcr.io/ever-sandbox/hermes-liquibase:0.43.1
+    profiles: [migracao]
+    depends_on: {postgres: {condition: service_healthy}}
+    environment:
+      HERMES_BANCO_MODO: aplicar
+      HERMES_VERSAO: local
+      HERMES_BANCO_CHANGELOG: infra/database/liquibase/catalogo-api/changelog-master.xml
+      HERMES_BANCO_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      HERMES_BANCO_USUARIO: ${POSTGRES_USER}
+      HERMES_BANCO_SENHA: ${POSTGRES_PASSWORD}
+    volumes: [./infra/database/liquibase/catalogo-api:/workspace/infra/database/liquibase/catalogo-api:ro]
+volumes:
+  dados: {}

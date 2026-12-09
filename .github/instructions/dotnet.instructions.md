@@ -1,0 +1,7 @@
+---
+applyTo: "apps/backend/loja-api/**"
+---
+- Solução `<ID>.sln` na raiz do target; projetos `src/<Produto>.<Target>.Api/` e testes em
+  `tests/<Produto>.<Target>.UnitTests/` (xUnit). `net8.0`, o mesmo SDK do CI.
+- Rode `dotnet test <solução>.sln` antes do PR. Sem multi-target sem necessidade.
+- `GET /health` responde `{"status":"ok"}`: é a probe do Kubernetes e o smoke do Hermes.

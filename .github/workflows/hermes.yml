@@ -1,0 +1,34 @@
+# Caller fino do Hermes: não coloque lógica aqui. Toda a lógica mora no engine.
+name: hermes
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]   # edited: título e base; (un)labeled: modo dev
+  pull_request_review:
+    types: [submitted, edited, dismissed]   # reavalia a aprovação de produção, dada ou retirada
+  merge_group:
+  push:
+    branches: [main]   # com linhas de manutenção (ADR 0026): [main, 'release/**']
+
+permissions:
+  contents: read
+  statuses: write
+  packages: write
+  pull-requests: write   # comentário do relatório no PR
+  id-token: write   # assinatura keyless das imagens (gate signature)
+  deployments: read   # confirmação da implantação pelo CD (ADR 0031)
+
+jobs:
+  hermes:
+    uses: ever-sandbox/hermes-engine/.github/workflows/ci.yml@hermes/v0.43.1
+    with:
+      engine-ref: hermes/v0.43.1
+    secrets:
+      # App Hermes Entrega (ADR 0027): a chave só existe no environment hermes-entrega.
+      HERMES_ENTREGA_CHAVE: ${{ secrets.HERMES_ENTREGA_CHAVE }}
+      # PAT de reserva: só sem token de App (a org pode proibir com governanca.permitir_pat).
+      hermes-token: ${{ secrets.HERMES_PAT }}
+      HERMES_LEITURA_CHAVE: ${{ secrets.HERMES_LEITURA_CHAVE }}   # aprovadores por time e .github privado
+      # Opcional: avisos no Teams (ADR 0024/0025). Sem os secrets, nada é enviado.
+      teams-webhook: ${{ secrets.HERMES_TEAMS_WEBHOOK }}
+      teams-canais: ${{ secrets.HERMES_TEAMS_CANAIS }}

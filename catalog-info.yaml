@@ -1,0 +1,47 @@
+# Catálogo (Backstage): o mesmo ID do target no diretório, na imagem e no Kubernetes.
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: demo-teste-novo
+  title: demo-teste-novo
+  description: "Ensaio do pedido de repositório pelo Hermes."
+  annotations:
+    github.com/project-slug: ever-sandbox/demo-teste-novo
+spec:
+  owner: group:default/squad-loja
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: loja-api
+  annotations:
+    backstage.io/source-location: url:https://github.com/ever-sandbox/demo-teste-novo/tree/main/apps/backend/loja-api
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/squad-loja
+  system: demo-teste-novo
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: catalogo-api
+  annotations:
+    backstage.io/source-location: url:https://github.com/ever-sandbox/demo-teste-novo/tree/main/apps/backend/catalogo/api
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/squad-loja
+  system: demo-teste-novo
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: web-portal
+  annotations:
+    backstage.io/source-location: url:https://github.com/ever-sandbox/demo-teste-novo/tree/main/apps/frontend/web-portal
+spec:
+  type: website
+  lifecycle: experimental
+  owner: group:default/squad-loja
+  system: demo-teste-novo

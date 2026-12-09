@@ -1,0 +1,42 @@
+# Rollback manual: Actions → hermes-rollback → Run workflow. Abre um PR (prod exige aprovação).
+name: hermes-rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      ambiente:
+        description: Ambiente a voltar para um digest anterior
+        required: true
+      target:
+        description: Target a voltar (vazio = os da última promoção; * = todos)
+        required: false
+        default: ""
+      digest:
+        description: Digest já usado no ambiente (vazio = o último não rejeitado)
+        required: false
+        default: ""
+      motivo:
+        description: Motivo (vai para o PR)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  rollback:
+    uses: ever-sandbox/hermes-engine/.github/workflows/rollback.yml@hermes/v0.43.1
+    with:
+      engine-ref: hermes/v0.43.1
+      ambiente: ${{ inputs.ambiente }}
+      target: ${{ inputs.target }}
+      digest: ${{ inputs.digest }}
+      motivo: ${{ inputs.motivo }}
+    secrets:
+      # App Hermes Entrega (ADR 0027): a chave só existe no environment hermes-entrega.
+      HERMES_ENTREGA_CHAVE: ${{ secrets.HERMES_ENTREGA_CHAVE }}
+      # PAT de reserva: só sem token de App (a org pode proibir com governanca.permitir_pat).
+      hermes-token: ${{ secrets.HERMES_PAT }}
+      HERMES_LEITURA_CHAVE: ${{ secrets.HERMES_LEITURA_CHAVE }}   # só com .github privado
+      # Opcional: avisos no Teams (ADR 0024/0025). Sem os secrets, nada é enviado.
+      teams-webhook: ${{ secrets.HERMES_TEAMS_WEBHOOK }}
+      teams-canais: ${{ secrets.HERMES_TEAMS_CANAIS }}

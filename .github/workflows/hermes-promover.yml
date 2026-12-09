@@ -1,0 +1,40 @@
+# Promoção sob demanda: Actions → hermes-promover → Run workflow (ou pelo portal).
+# Abre o mesmo PR da cadeia automática; CI, aprovações e congelamento continuam no PR.
+name: hermes-promover
+
+on:
+  workflow_dispatch:
+    inputs:
+      ambiente:
+        description: Ambiente de destino (recebe os digests do ambiente anterior)
+        required: true
+      target:
+        description: Target a promover (vazio = todos)
+        required: false
+        default: ""
+      motivo:
+        description: Motivo (vai para o PR)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  packages: write   # etiqueta rc.<N> da candidata quando o destino é produção
+
+jobs:
+  promover:
+    uses: ever-sandbox/hermes-engine/.github/workflows/promote.yml@hermes/v0.43.1
+    with:
+      engine-ref: hermes/v0.43.1
+      ambiente: ${{ inputs.ambiente }}
+      target: ${{ inputs.target }}
+      motivo: ${{ inputs.motivo }}
+    secrets:
+      # App Hermes Entrega (ADR 0027): a chave só existe no environment hermes-entrega.
+      HERMES_ENTREGA_CHAVE: ${{ secrets.HERMES_ENTREGA_CHAVE }}
+      # PAT de reserva: só sem token de App (a org pode proibir com governanca.permitir_pat).
+      hermes-token: ${{ secrets.HERMES_PAT }}
+      HERMES_LEITURA_CHAVE: ${{ secrets.HERMES_LEITURA_CHAVE }}   # só com .github privado
+      # Opcional: avisos no Teams (ADR 0024/0025). Sem os secrets, nada é enviado.
+      teams-webhook: ${{ secrets.HERMES_TEAMS_WEBHOOK }}
+      teams-canais: ${{ secrets.HERMES_TEAMS_CANAIS }}
