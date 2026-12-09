@@ -1,11 +1,11 @@
 alvo: catalogo-api
 assinada: false
 banco:
-  digest: sha256:3f74da7c4aa051f07b8bd674568c8ff89b3596f9570d00839cd72235840a3688
+  digest: sha256:b47aa17554a6a85a03474d5399c772168039f88b69813d37c54b256a38e9e5fb
   imagem: ghcr.io/ever-sandbox/demo-teste-novo/catalogo-api-banco
-commit: 011a8fe36a1cf36dc12b0205ae11a3244691144d
+commit: 5b492bcb6dffeaa5d3a3a12957e019f8a259a197
 digest: sha256:4fb6bb9bbdbe3e59e684d34046a83fec2570a157adf57f6a8f56aceb8d485223
-execucao: https://github.com/ever-sandbox/demo-teste-novo/actions/runs/48249779635
+execucao: https://github.com/ever-sandbox/demo-teste-novo/actions/runs/48252278866
 hash_conteudo: sha256:14eae7685a55d10f016ef07e46b3d81c65177411a0caec92920629998bd18cd6
 imagem: ghcr.io/ever-sandbox/demo-teste-novo/catalogo-api
 versao: 0.1.0
