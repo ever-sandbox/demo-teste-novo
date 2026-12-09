@@ -1,8 +1,12 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
-kind: Kustomization
-# images: é gravado pela promoção do Hermes (digest). Não edite à mão.
-resources:
-  - ../../base
-  - banco.yaml
 components:
-  - ../../../../components/liquibase
+- ../../../../components/liquibase
+images:
+- digest: sha256:4fb6bb9bbdbe3e59e684d34046a83fec2570a157adf57f6a8f56aceb8d485223
+  name: ghcr.io/ever-sandbox/demo-teste-novo/catalogo-api
+- digest: sha256:b47aa17554a6a85a03474d5399c772168039f88b69813d37c54b256a38e9e5fb
+  name: ghcr.io/ever-sandbox/demo-teste-novo/catalogo-api-banco
+kind: Kustomization
+resources:
+- ../../base
+- banco.yaml
