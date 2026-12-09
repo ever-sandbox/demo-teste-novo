@@ -1,11 +1,11 @@
 alvo: loja-api
 assinada: false
 banco:
-  digest: sha256:0ca2adbdf3ade969eb101f5735391fd40ab027f8ded3c9a0450b1177e113c2b4
+  digest: sha256:dac3ef9313df30c8c768ac0220999d995ceac5df7764acd6ce4b453058035b19
   imagem: ghcr.io/ever-sandbox/demo-teste-novo/loja-api-banco
-commit: 011a8fe36a1cf36dc12b0205ae11a3244691144d
+commit: 5b492bcb6dffeaa5d3a3a12957e019f8a259a197
 digest: sha256:4c75ef2ebcd8db11f5851d3df09a7c75322554efd7984d97b50975f201941859
-execucao: https://github.com/ever-sandbox/demo-teste-novo/actions/runs/48249779635
+execucao: https://github.com/ever-sandbox/demo-teste-novo/actions/runs/48252278866
 hash_conteudo: sha256:3b8d5c93fb5240cbcfae3371529ab60219de313c111b34ab6c1c252b0dccae00
 imagem: ghcr.io/ever-sandbox/demo-teste-novo/loja-api
 versao: 0.1.0
