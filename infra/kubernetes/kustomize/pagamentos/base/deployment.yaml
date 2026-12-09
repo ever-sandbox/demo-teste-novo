@@ -18,7 +18,7 @@ spec:
       containers:
         - name: pagamentos
           # Nome igual ao dos overlays: o Hermes troca pelo digest promovido.
-          image: ghcr.io/ever-sandbox/pagamentos
+          image: ghcr.io/ever-sandbox/demo-teste-novo/pagamentos
           ports:
             - {name: http, containerPort: 8083}
           readinessProbe:

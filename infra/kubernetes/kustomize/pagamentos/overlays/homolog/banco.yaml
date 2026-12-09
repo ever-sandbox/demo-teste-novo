@@ -9,6 +9,6 @@ metadata:
     config.kubernetes.io/local-config: "true"
 data:
   target: pagamentos
-  imagem: ghcr.io/ever-sandbox/pagamentos-banco   # sem tag nem digest: o digest fica no images: do kustomization.yaml
+  imagem: ghcr.io/ever-sandbox/demo-teste-novo/pagamentos-banco   # sem tag nem digest: o digest fica no images: do kustomization.yaml
   contextos: homolog
   modo: aplicar   # aplicar | plano
