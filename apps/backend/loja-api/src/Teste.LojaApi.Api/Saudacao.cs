@@ -4,5 +4,5 @@ namespace Teste.LojaApi.Api;
 public static class Saudacao
 {
     public static string Para(string? nome) =>
-        string.IsNullOrWhiteSpace(nome) ? "Olá!" : $"Olá, {nome.Trim()}!";
+        string.IsNullOrWhiteSpace(nome) ? "Olá, visitante!" : $"Olá, {nome.Trim()}!";
 }

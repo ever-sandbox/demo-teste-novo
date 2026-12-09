@@ -9,5 +9,8 @@ public class SaudacaoTests
     public void SaudaPeloNome() => Assert.Equal("Olá, time!", Saudacao.Para(" time "));
 
     [Fact]
-    public void SemNomeUsaPadrao() => Assert.Equal("Olá!", Saudacao.Para(null));
+    public void SemNomeUsaPadrao() => Assert.Equal("Olá, visitante!", Saudacao.Para(null));
+
+    [Fact]
+    public void SoEspacosUsaPadrao() => Assert.Equal("Olá, visitante!", Saudacao.Para("   "));
 }
