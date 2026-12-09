@@ -1,5 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
+images:
+- digest: sha256:fa54fab862253ad8134d9f868980f9692f61308a388f1f8c7b202e93552c3ee1
+  name: ghcr.io/ever-sandbox/demo-teste-novo/web-portal
 kind: Kustomization
-# images: é gravado pela promoção do Hermes (digest). Não edite à mão.
 resources:
-  - ../../base
+- ../../base
