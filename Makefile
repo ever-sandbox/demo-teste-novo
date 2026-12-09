@@ -24,6 +24,7 @@ local-reset:   ## APAGA os dados locais e recria do zero (nunca afeta ambientes 
 db-migrate: .env ## aplica as migrações Liquibase no banco local
 	$(COMPOSE) --profile migracao run --rm loja-api-banco
 	$(COMPOSE) --profile migracao run --rm catalogo-api-banco
+	$(COMPOSE) --profile migracao run --rm pagamentos-banco
 
 test:          ## testes dos targets afetados, com o mesmo motor do CI
 	$(HERMES) ci --execute --base origin/main

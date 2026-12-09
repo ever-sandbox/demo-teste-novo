@@ -9,6 +9,9 @@ services:
   web-portal:
     build: {context: ., dockerfile: apps/frontend/web-portal/Dockerfile}
     ports: ["8082:8080"]
+  pagamentos:
+    build: {context: ., dockerfile: apps/services/pagamentos/Dockerfile}
+    ports: ["8083:8083"]
   postgres:
     image: docker.io/library/postgres:17.7-alpine
     environment:
@@ -44,5 +47,17 @@ services:
       HERMES_BANCO_USUARIO: ${POSTGRES_USER}
       HERMES_BANCO_SENHA: ${POSTGRES_PASSWORD}
     volumes: [./infra/database/liquibase/catalogo-api:/workspace/infra/database/liquibase/catalogo-api:ro]
+  pagamentos-banco:
+    image: ghcr.io/ever-sandbox/hermes-liquibase:0.43.1
+    profiles: [migracao]
+    depends_on: {postgres: {condition: service_healthy}}
+    environment:
+      HERMES_BANCO_MODO: aplicar
+      HERMES_VERSAO: local
+      HERMES_BANCO_CHANGELOG: infra/database/liquibase/pagamentos/changelog-master.xml
+      HERMES_BANCO_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      HERMES_BANCO_USUARIO: ${POSTGRES_USER}
+      HERMES_BANCO_SENHA: ${POSTGRES_PASSWORD}
+    volumes: [./infra/database/liquibase/pagamentos:/workspace/infra/database/liquibase/pagamentos:ro]
 volumes:
   dados: {}

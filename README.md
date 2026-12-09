@@ -12,6 +12,7 @@ rollback) é do Hermes: este repositório descreve o que entregar, o Hermes faz 
 | `loja-api` | `apps/backend/loja-api/` | .NET 8 | 8080 | `infra/database/liquibase/loja-api/` |
 | `catalogo-api` | `apps/backend/catalogo/api/` | Java 21 (Maven) | 8081 | `infra/database/liquibase/catalogo-api/` |
 | `web-portal` | `apps/frontend/web-portal/` | Angular | 8080 | não |
+| `pagamentos` | `apps/services/pagamentos/` | Java 21 (Maven) | 8083 | `infra/database/liquibase/pagamentos/` |
 
 ## Começar
 
