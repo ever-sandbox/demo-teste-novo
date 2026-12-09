@@ -1,5 +1,5 @@
 # web-portal (Angular). Contexto do build = raiz do repositório (convenção do Hermes).
-FROM node:22.23.5-bookworm-slim AS build
+FROM node:26.14.0-bookworm-slim AS build
 WORKDIR /src
 COPY apps/frontend/web-portal/package.json apps/frontend/web-portal/package-lock.json ./
 RUN npm ci --no-audit --no-fund

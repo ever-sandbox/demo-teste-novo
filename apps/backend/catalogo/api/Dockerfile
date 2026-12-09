@@ -1,11 +1,11 @@
 # catalogo-api (Java 21, Maven). Contexto do build = raiz do repositório (convenção do Hermes).
-FROM maven:3.10.2-eclipse-temurin-21 AS build
+FROM maven:3-eclipse-temurin-27 AS build
 WORKDIR /src
 COPY apps/backend/catalogo/api/pom.xml .
 COPY apps/backend/catalogo/api/src src
 RUN mvn -q -B package
 
-FROM eclipse-temurin:21.0.13_9-jre-noble
+FROM eclipse-temurin:24.0.2_12-jre-noble
 WORKDIR /app
 COPY --from=build /src/target/app.jar app.jar
 USER 1000
